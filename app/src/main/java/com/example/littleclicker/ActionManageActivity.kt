@@ -7,6 +7,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import com.example.littleclicker.agreement.UserAgreementGate
 import com.example.littleclicker.autoclick.AutoClickCoordinator
 import com.example.littleclicker.ui.ActionManageScreen
+import com.example.littleclicker.ui.ImmersiveStatusBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.darkColorScheme
 import top.yukonga.miuix.kmp.theme.lightColorScheme
@@ -18,10 +19,12 @@ class ActionManageActivity : ComponentActivity() {
         setContent {
             val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
             MiuixTheme(colors = colors) {
-                UserAgreementGate(onCancel = { finishAffinity() }) {
-                    ActionManageScreen(
-                        onBack = { finish() }
-                    )
+                ImmersiveStatusBar(window) {
+                    UserAgreementGate(onCancel = { finishAffinity() }) {
+                        ActionManageScreen(
+                            onBack = { finish() }
+                        )
+                    }
                 }
             }
         }

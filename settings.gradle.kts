@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("gradle/domestic-jdk-resolver")
     repositories {
         google {
             content {
@@ -12,8 +13,18 @@ pluginManagement {
     }
 }
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("com.littleclicker.domestic-jdk-resolver")
 }
+toolchainManagement {
+    jvm {
+        javaRepositories {
+            repository("domestic-jdk-mirrors") {
+                resolverClass.set(com.example.littleclicker.gradle.DomesticJdkToolchainResolver::class.java)
+            }
+        }
+    }
+}
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {

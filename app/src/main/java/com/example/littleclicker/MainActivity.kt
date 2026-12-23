@@ -34,6 +34,7 @@ import com.example.littleclicker.update.AppUpdateChecker
 import com.example.littleclicker.update.AppUpdateInfo
 import com.example.littleclicker.ui.AboutScreen
 import com.example.littleclicker.ui.AutoClickScreen
+import com.example.littleclicker.ui.ImmersiveStatusBar
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -52,11 +53,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
             MiuixTheme(colors = colors) {
-                UserAgreementGate(
-                    onCancel = { finishAffinity() },
-                    onAccepted = { scheduleStoragePermissionRequestIfNeeded() },
-                ) {
-                    AppRoot()
+                ImmersiveStatusBar(window) {
+                    UserAgreementGate(
+                        onCancel = { finishAffinity() },
+                        onAccepted = { scheduleStoragePermissionRequestIfNeeded() },
+                    ) {
+                        AppRoot()
+                    }
                 }
             }
         }

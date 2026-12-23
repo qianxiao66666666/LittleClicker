@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import com.example.littleclicker.agreement.UserAgreementGate
 import com.example.littleclicker.autoclick.AutoClickCoordinator
 import com.example.littleclicker.ui.ConfigManageScreen
+import com.example.littleclicker.ui.ImmersiveStatusBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.darkColorScheme
 import top.yukonga.miuix.kmp.theme.lightColorScheme
@@ -26,11 +27,13 @@ class ConfigManageActivity : ComponentActivity() {
         setContent {
             val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
             MiuixTheme(colors = colors) {
-                UserAgreementGate(onCancel = { finishAffinity() }) {
-                    ConfigManageScreen(
-                        onBack = { finish() },
-                        importUri = importUri
-                    )
+                ImmersiveStatusBar(window) {
+                    UserAgreementGate(onCancel = { finishAffinity() }) {
+                        ConfigManageScreen(
+                            onBack = { finish() },
+                            importUri = importUri
+                        )
+                    }
                 }
             }
         }
